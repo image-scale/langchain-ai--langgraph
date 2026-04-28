@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Optional, Sequence, TypedDict, Union
 
+# Template for tool call error messages
+TOOL_CALL_ERROR_TEMPLATE = "Error in tool '{tool_name}': {error}"
+
 
 class InjectedState:
     """Marker for injected state in tool functions."""
@@ -96,11 +99,26 @@ class ToolNode:
         return {self.messages_key: results}
 
 
+def tools_condition(state: Dict[str, Any], messages_key: str = "messages") -> str:
+    """Condition function to determine if tools should be called.
+
+    Returns "tools" if the last message has tool calls, otherwise "end".
+    """
+    messages = state.get(messages_key, [])
+    if messages:
+        last_message = messages[-1]
+        if hasattr(last_message, "tool_calls") and last_message.tool_calls:
+            return "tools"
+    return "end"
+
+
 __all__ = [
     "InjectedState",
     "InjectedStore",
+    "TOOL_CALL_ERROR_TEMPLATE",
     "ToolCallRequest",
     "ToolInvocationError",
     "ToolNode",
     "ToolRuntime",
+    "tools_condition",
 ]

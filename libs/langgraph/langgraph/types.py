@@ -184,20 +184,114 @@ class GraphOutput(TypedDict, total=False):
     messages: List[Any]
 
 
+class CustomStreamPart(TypedDict, total=False):
+    """Custom stream part data."""
+
+    type: str
+    data: Any
+
+
+class DebugPayload(TypedDict, total=False):
+    """Payload for debug information."""
+
+    task_id: str
+    node_name: str
+    timestamp: str
+    data: Any
+
+
+class DebugStreamPart(TypedDict, total=False):
+    """Debug stream part data."""
+
+    type: str
+    timestamp: str
+    step: int
+    payload: DebugPayload
+
+
+class MessagesStreamPart(TypedDict, total=False):
+    """Messages stream part data."""
+
+    type: str
+    messages: List[Any]
+
+
+class ValuesStreamPart(TypedDict, total=False):
+    """Values stream part data."""
+
+    type: str
+    values: Dict[str, Any]
+
+
+class UpdatesStreamPart(TypedDict, total=False):
+    """Updates stream part data."""
+
+    type: str
+    node: str
+    updates: Dict[str, Any]
+
+
+class TasksStreamPart(TypedDict, total=False):
+    """Tasks stream part data."""
+
+    type: str
+    tasks: List[Any]
+
+
+class TaskPayload(TypedDict, total=False):
+    """Payload for a task."""
+
+    id: str
+    name: str
+    path: Tuple[str, ...]
+    error: Optional[str]
+    result: Optional[Any]
+
+
+class TaskResultPayload(TypedDict, total=False):
+    """Payload for a task result."""
+
+    id: str
+    name: str
+    result: Any
+
+
+# Generic StreamPart type - union of all stream part types
+StreamPart = Union[
+    CheckpointStreamPart,
+    CustomStreamPart,
+    DebugStreamPart,
+    MessagesStreamPart,
+    TasksStreamPart,
+    UpdatesStreamPart,
+    ValuesStreamPart,
+]
+
+
 __all__ = [
     "CachePolicy",
     "CheckpointPayload",
     "CheckpointStreamPart",
     "Command",
+    "CustomStreamPart",
+    "DebugPayload",
+    "DebugStreamPart",
     "Durability",
     "GraphOutput",
     "Interrupt",
+    "MessagesStreamPart",
     "Overwrite",
     "PregelTask",
     "RetryPolicy",
     "Send",
     "StateSnapshot",
     "StateUpdate",
+    "StreamPart",
     "StreamWriter",
+    "TaskPayload",
+    "TaskResultPayload",
+    "TasksStreamPart",
+    "UpdatesStreamPart",
+    "ValuesStreamPart",
     "interrupt",
 ]
